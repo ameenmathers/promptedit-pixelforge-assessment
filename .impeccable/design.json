@@ -1,0 +1,549 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-26T09:12:52.973722+00:00",
+  "title": "Design System: Stillframe",
+  "extensions": {
+    "colorMeta": {
+      "rail": {
+        "role": "primary",
+        "displayName": "Rail",
+        "tonalRamp": [
+          "oklch(15.00% 0.0308 182.76)",
+          "oklch(26.43% 0.0308 182.76)",
+          "oklch(37.86% 0.0308 182.76)",
+          "oklch(49.29% 0.0308 182.76)",
+          "oklch(60.71% 0.0308 182.76)",
+          "oklch(72.14% 0.0308 182.76)",
+          "oklch(83.57% 0.0308 182.76)",
+          "oklch(95.00% 0.0308 182.76)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "oklch(15.00% 0.0307 185.41)",
+          "oklch(26.43% 0.0307 185.41)",
+          "oklch(37.86% 0.0307 185.41)",
+          "oklch(49.29% 0.0307 185.41)",
+          "oklch(60.71% 0.0307 185.41)",
+          "oklch(72.14% 0.0307 185.41)",
+          "oklch(83.57% 0.0307 185.41)",
+          "oklch(95.00% 0.0307 185.41)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "tonalRamp": [
+          "oklch(15.00% 0.0266 171.90)",
+          "oklch(26.43% 0.0266 171.90)",
+          "oklch(37.86% 0.0266 171.90)",
+          "oklch(49.29% 0.0266 171.90)",
+          "oklch(60.71% 0.0266 171.90)",
+          "oklch(72.14% 0.0266 171.90)",
+          "oklch(83.57% 0.0266 171.90)",
+          "oklch(95.00% 0.0266 171.90)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "tonalRamp": [
+          "oklch(15.00% 0.0152 164.69)",
+          "oklch(26.43% 0.0152 164.69)",
+          "oklch(37.86% 0.0152 164.69)",
+          "oklch(49.29% 0.0152 164.69)",
+          "oklch(60.71% 0.0152 164.69)",
+          "oklch(72.14% 0.0152 164.69)",
+          "oklch(83.57% 0.0152 164.69)",
+          "oklch(95.00% 0.0152 164.69)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Accent",
+        "tonalRamp": [
+          "oklch(15.00% 0.0539 170.65)",
+          "oklch(26.43% 0.0539 170.65)",
+          "oklch(37.86% 0.0539 170.65)",
+          "oklch(49.29% 0.0539 170.65)",
+          "oklch(60.71% 0.0539 170.65)",
+          "oklch(72.14% 0.0539 170.65)",
+          "oklch(83.57% 0.0539 170.65)",
+          "oklch(95.00% 0.0539 170.65)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "tonalRamp": [
+          "oklch(15.00% 0.0000 89.88)",
+          "oklch(26.43% 0.0000 89.88)",
+          "oklch(37.86% 0.0000 89.88)",
+          "oklch(49.29% 0.0000 89.88)",
+          "oklch(60.71% 0.0000 89.88)",
+          "oklch(72.14% 0.0000 89.88)",
+          "oklch(83.57% 0.0000 89.88)",
+          "oklch(95.00% 0.0000 89.88)"
+        ]
+      },
+      "workspace": {
+        "role": "neutral",
+        "displayName": "Workspace",
+        "tonalRamp": [
+          "oklch(15.00% 0.0059 170.45)",
+          "oklch(26.43% 0.0059 170.45)",
+          "oklch(37.86% 0.0059 170.45)",
+          "oklch(49.29% 0.0059 170.45)",
+          "oklch(60.71% 0.0059 170.45)",
+          "oklch(72.14% 0.0059 170.45)",
+          "oklch(83.57% 0.0059 170.45)",
+          "oklch(95.00% 0.0059 170.45)"
+        ]
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "Accent Hover",
+        "tonalRamp": [
+          "oklch(15.00% 0.0471 165.41)",
+          "oklch(26.43% 0.0471 165.41)",
+          "oklch(37.86% 0.0471 165.41)",
+          "oklch(49.29% 0.0471 165.41)",
+          "oklch(60.71% 0.0471 165.41)",
+          "oklch(72.14% 0.0471 165.41)",
+          "oklch(83.57% 0.0471 165.41)",
+          "oklch(95.00% 0.0471 165.41)"
+        ]
+      },
+      "accent-active": {
+        "role": "primary",
+        "displayName": "Accent Active",
+        "tonalRamp": [
+          "oklch(15.00% 0.0407 167.18)",
+          "oklch(26.43% 0.0407 167.18)",
+          "oklch(37.86% 0.0407 167.18)",
+          "oklch(49.29% 0.0407 167.18)",
+          "oklch(60.71% 0.0407 167.18)",
+          "oklch(72.14% 0.0407 167.18)",
+          "oklch(83.57% 0.0407 167.18)",
+          "oklch(95.00% 0.0407 167.18)"
+        ]
+      },
+      "focus": {
+        "role": "neutral",
+        "displayName": "Focus",
+        "tonalRamp": [
+          "oklch(15.00% 0.0607 165.56)",
+          "oklch(26.43% 0.0607 165.56)",
+          "oklch(37.86% 0.0607 165.56)",
+          "oklch(49.29% 0.0607 165.56)",
+          "oklch(60.71% 0.0607 165.56)",
+          "oklch(72.14% 0.0607 165.56)",
+          "oklch(83.57% 0.0607 165.56)",
+          "oklch(95.00% 0.0607 165.56)"
+        ]
+      },
+      "field-border": {
+        "role": "neutral",
+        "displayName": "Field Border",
+        "tonalRamp": [
+          "oklch(15.00% 0.0256 160.47)",
+          "oklch(26.43% 0.0256 160.47)",
+          "oklch(37.86% 0.0256 160.47)",
+          "oklch(49.29% 0.0256 160.47)",
+          "oklch(60.71% 0.0256 160.47)",
+          "oklch(72.14% 0.0256 160.47)",
+          "oklch(83.57% 0.0256 160.47)",
+          "oklch(95.00% 0.0256 160.47)"
+        ]
+      },
+      "nav-active": {
+        "role": "primary",
+        "displayName": "Nav Active",
+        "tonalRamp": [
+          "oklch(15.00% 0.0412 170.03)",
+          "oklch(26.43% 0.0412 170.03)",
+          "oklch(37.86% 0.0412 170.03)",
+          "oklch(49.29% 0.0412 170.03)",
+          "oklch(60.71% 0.0412 170.03)",
+          "oklch(72.14% 0.0412 170.03)",
+          "oklch(83.57% 0.0412 170.03)",
+          "oklch(95.00% 0.0412 170.03)"
+        ]
+      },
+      "nav-text": {
+        "role": "neutral",
+        "displayName": "Nav Text",
+        "tonalRamp": [
+          "oklch(15.00% 0.0193 162.89)",
+          "oklch(26.43% 0.0193 162.89)",
+          "oklch(37.86% 0.0193 162.89)",
+          "oklch(49.29% 0.0193 162.89)",
+          "oklch(60.71% 0.0193 162.89)",
+          "oklch(72.14% 0.0193 162.89)",
+          "oklch(83.57% 0.0193 162.89)",
+          "oklch(95.00% 0.0193 162.89)"
+        ]
+      },
+      "rail-text": {
+        "role": "neutral",
+        "displayName": "Rail Text",
+        "tonalRamp": [
+          "oklch(15.00% 0.0100 164.86)",
+          "oklch(26.43% 0.0100 164.86)",
+          "oklch(37.86% 0.0100 164.86)",
+          "oklch(49.29% 0.0100 164.86)",
+          "oklch(60.71% 0.0100 164.86)",
+          "oklch(72.14% 0.0100 164.86)",
+          "oklch(83.57% 0.0100 164.86)",
+          "oklch(95.00% 0.0100 164.86)"
+        ]
+      },
+      "image-surface": {
+        "role": "neutral",
+        "displayName": "Image Surface",
+        "tonalRamp": [
+          "oklch(15.00% 0.0133 159.90)",
+          "oklch(26.43% 0.0133 159.90)",
+          "oklch(37.86% 0.0133 159.90)",
+          "oklch(49.29% 0.0133 159.90)",
+          "oklch(60.71% 0.0133 159.90)",
+          "oklch(72.14% 0.0133 159.90)",
+          "oklch(83.57% 0.0133 159.90)",
+          "oklch(95.00% 0.0133 159.90)"
+        ]
+      },
+      "passive": {
+        "role": "neutral",
+        "displayName": "Passive",
+        "tonalRamp": [
+          "oklch(15.00% 0.0185 166.34)",
+          "oklch(26.43% 0.0185 166.34)",
+          "oklch(37.86% 0.0185 166.34)",
+          "oklch(49.29% 0.0185 166.34)",
+          "oklch(60.71% 0.0185 166.34)",
+          "oklch(72.14% 0.0185 166.34)",
+          "oklch(83.57% 0.0185 166.34)",
+          "oklch(95.00% 0.0185 166.34)"
+        ]
+      },
+      "success-bg": {
+        "role": "neutral",
+        "displayName": "Success Bg",
+        "tonalRamp": [
+          "oklch(15.00% 0.0243 151.17)",
+          "oklch(26.43% 0.0243 151.17)",
+          "oklch(37.86% 0.0243 151.17)",
+          "oklch(49.29% 0.0243 151.17)",
+          "oklch(60.71% 0.0243 151.17)",
+          "oklch(72.14% 0.0243 151.17)",
+          "oklch(83.57% 0.0243 151.17)",
+          "oklch(95.00% 0.0243 151.17)"
+        ]
+      },
+      "success-text": {
+        "role": "neutral",
+        "displayName": "Success Text",
+        "tonalRamp": [
+          "oklch(15.00% 0.0725 151.92)",
+          "oklch(26.43% 0.0725 151.92)",
+          "oklch(37.86% 0.0725 151.92)",
+          "oklch(49.29% 0.0725 151.92)",
+          "oklch(60.71% 0.0725 151.92)",
+          "oklch(72.14% 0.0725 151.92)",
+          "oklch(83.57% 0.0725 151.92)",
+          "oklch(95.00% 0.0725 151.92)"
+        ]
+      },
+      "failure-bg": {
+        "role": "neutral",
+        "displayName": "Failure Bg",
+        "tonalRamp": [
+          "oklch(15.00% 0.0220 35.12)",
+          "oklch(26.43% 0.0220 35.12)",
+          "oklch(37.86% 0.0220 35.12)",
+          "oklch(49.29% 0.0220 35.12)",
+          "oklch(60.71% 0.0220 35.12)",
+          "oklch(72.14% 0.0220 35.12)",
+          "oklch(83.57% 0.0220 35.12)",
+          "oklch(95.00% 0.0220 35.12)"
+        ]
+      },
+      "failure-text": {
+        "role": "neutral",
+        "displayName": "Failure Text",
+        "tonalRamp": [
+          "oklch(15.00% 0.1198 33.09)",
+          "oklch(26.43% 0.1198 33.09)",
+          "oklch(37.86% 0.1198 33.09)",
+          "oklch(49.29% 0.1198 33.09)",
+          "oklch(60.71% 0.1198 33.09)",
+          "oklch(72.14% 0.1198 33.09)",
+          "oklch(83.57% 0.1198 33.09)",
+          "oklch(95.00% 0.1198 33.09)"
+        ]
+      },
+      "pending-bg": {
+        "role": "neutral",
+        "displayName": "Pending Bg",
+        "tonalRamp": [
+          "oklch(15.00% 0.0418 93.66)",
+          "oklch(26.43% 0.0418 93.66)",
+          "oklch(37.86% 0.0418 93.66)",
+          "oklch(49.29% 0.0418 93.66)",
+          "oklch(60.71% 0.0418 93.66)",
+          "oklch(72.14% 0.0418 93.66)",
+          "oklch(83.57% 0.0418 93.66)",
+          "oklch(95.00% 0.0418 93.66)"
+        ]
+      },
+      "pending-text": {
+        "role": "neutral",
+        "displayName": "Pending Text",
+        "tonalRamp": [
+          "oklch(15.00% 0.0747 85.62)",
+          "oklch(26.43% 0.0747 85.62)",
+          "oklch(37.86% 0.0747 85.62)",
+          "oklch(49.29% 0.0747 85.62)",
+          "oklch(60.71% 0.0747 85.62)",
+          "oklch(72.14% 0.0747 85.62)",
+          "oklch(83.57% 0.0747 85.62)",
+          "oklch(95.00% 0.0747 85.62)"
+        ]
+      },
+      "field-error": {
+        "role": "neutral",
+        "displayName": "Field Error",
+        "tonalRamp": [
+          "oklch(15.00% 0.1544 27.94)",
+          "oklch(26.43% 0.1544 27.94)",
+          "oklch(37.86% 0.1544 27.94)",
+          "oklch(49.29% 0.1544 27.94)",
+          "oklch(60.71% 0.1544 27.94)",
+          "oklch(72.14% 0.1544 27.94)",
+          "oklch(83.57% 0.1544 27.94)",
+          "oklch(95.00% 0.1544 27.94)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Operational page titles; 26px responsive override."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default application reading text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Visible form labels and compact text actions."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Native input and textarea text."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Primary action text."
+      },
+      "support": {
+        "displayName": "Support",
+        "purpose": "Supporting descriptions."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "background-state",
+        "value": "background 0.16s",
+        "purpose": "Navigation and primary button state transitions; disabled by reduced-motion preference."
+      },
+      {
+        "name": "progress-turn",
+        "value": "turn 1.2s linear infinite",
+        "purpose": "Pending circular marker only; disabled by reduced-motion preference."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide",
+        "value": "1550px",
+        "query": "min-width",
+        "purpose": "Wider composer and three-column source-defined history."
+      },
+      {
+        "name": "compact-desktop",
+        "value": "1150px",
+        "query": "max-width",
+        "purpose": "Tighter spacing and one history column."
+      },
+      {
+        "name": "top-navigation",
+        "value": "850px",
+        "query": "max-width",
+        "purpose": "Rail becomes horizontal navigation."
+      },
+      {
+        "name": "stacked",
+        "value": "650px",
+        "query": "max-width",
+        "purpose": "Form/history and page header stack; history returns to two columns in source."
+      }
+    ],
+    "focus": {
+      "outline": "3px solid var(--focus,#6c9c87)",
+      "outlineOffset": "3px"
+    },
+    "provenance": {
+      "mode": "scan",
+      "direction": "Exhibition index",
+      "candidate": 5,
+      "conceptSeed": "a9b2b624",
+      "decisionStatus": "reversible assigned default after unanswered optional preference",
+      "userApproved": false,
+      "sourceFiles": [
+        "resources/css/app.css",
+        "resources/js/app.js",
+        "resources/js/Components/AppShell.vue",
+        "resources/js/Pages/Studio.vue",
+        "resources/js/Pages/Report.vue",
+        "resources/js/Pages/Auth.vue"
+      ],
+      "contract": ".impeccable/direction-contract.txt"
+    },
+    "reviewEvidence": {
+      "source": ".impeccable/review/finish-review.md",
+      "disposition": "ship at scored documentation provenance fix scope only",
+      "visuallyReviewed": [
+        "desktop empty workspace",
+        "mobile empty workspace"
+      ],
+      "sourceOnly": [
+        "populated history",
+        "asynchronous transitions",
+        "authentication",
+        "spend report"
+      ],
+      "missing": [
+        "chosen-world quality board",
+        "chosen-world hero",
+        "approved raster comp"
+      ],
+      "newBrowserReviewPerformed": false
+    },
+    "tonalRampNote": "Eight-step OKLCH ramps are synthesized metadata for reference display, not production tokens or approved palette expansions.",
+    "notCanonized": "Dense 10\u201311px source-only financial captions are recorded as implementation evidence, not a universal legibility standard; populated layouts need rendered review. No code defect was repaired by this documentation pass."
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Generate image and other primary actions.",
+      "html": "<button class=\"ds-primary\">Generate image</button>",
+      "css": ".ds-primary {font-family:\"Manrope Variable\",sans-serif; display:flex;align-items:center;justify-content:center;gap:15px;min-height:45px;padding:11px 20px;border:0;border-radius:8px;background:var(--accent,#315c4e);color:var(--paper,#fff);font-size:13px;font-weight:650;line-height:1.6;cursor:pointer;transition:background .16s;} .ds-primary:not(:disabled):hover{background:#244638;} .ds-primary:not(:disabled):active{background:#1b382d;} .ds-primary:focus-visible{outline:3px solid var(--focus,#6c9c87);outline-offset:3px;} .ds-primary:disabled{opacity:.55;cursor:not-allowed;} @media(prefers-reduced-motion:reduce){.ds-primary{transition:none;}}"
+    },
+    {
+      "name": "Text action",
+      "kind": "button",
+      "refersTo": "button-text",
+      "description": "Underlined secondary action.",
+      "html": "<button class=\"ds-text-action\">Retry estimate</button>",
+      "css": ".ds-text-action {font-family:\"Manrope Variable\",sans-serif; border:0;background:none;color:var(--accent,#315c4e);padding:0;font-size:12px;font-weight:650;line-height:1.6;text-decoration:underline;text-underline-offset:4px;cursor:pointer;} .ds-text-action:hover{color:#142f24;} .ds-text-action:focus-visible{outline:3px solid var(--focus,#6c9c87);outline-offset:3px;} .ds-text-action:disabled{opacity:.55;cursor:not-allowed;}"
+    },
+    {
+      "name": "Prompt field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Visible label and native textarea.",
+      "html": "<label class=\"ds-field-label\" for=\"ds-prompt\">Prompt</label><textarea class=\"ds-field\" id=\"ds-prompt\" rows=\"3\" placeholder=\"A quiet courtyard in the morning\u2026\"></textarea>",
+      "css": ".ds-field-label{font-family:\"Manrope Variable\",sans-serif; display:block;color:var(--ink,#18302d);font-size:12px;font-weight:650;line-height:1.6;margin-bottom:8px;} .ds-field{font-family:\"Manrope Variable\",sans-serif; display:block;width:100%;max-width:100%;padding:11px 12px;background:var(--paper,#fff);color:var(--ink,#18302d);border:1px solid #bacdc2;border-radius:7px;line-height:1.5;font-size:13px;resize:vertical;min-height:70px;caret-color:var(--accent,#315c4e);} .ds-field::placeholder{color:#64746d;opacity:1;} .ds-field:focus-visible{outline:3px solid var(--focus,#6c9c87);outline-offset:3px;}"
+    },
+    {
+      "name": "Rail navigation",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Dark shell navigation with filled active link.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Example navigation\"><a class=\"ds-nav-link ds-nav-active\" href=\"#create\" aria-current=\"page\">Create images</a><a class=\"ds-nav-link\" href=\"#report\">Spend report</a></nav>",
+      "css": ".ds-nav{font-family:\"Manrope Variable\",sans-serif; display:grid;gap:7px;background:var(--rail,#243c38);padding:22px;font-size:14px;line-height:1.6;} .ds-nav-link{padding:11px 13px;border-radius:7px;text-decoration:none;color:#d3e2da;transition:background .16s;} .ds-nav-link:hover,.ds-nav-active{background:#37564b;color:#fff;} .ds-nav-link:focus-visible{outline:3px solid var(--focus,#6c9c87);outline-offset:3px;} @media(prefers-reduced-motion:reduce){.ds-nav-link{transition:none;}}"
+    },
+    {
+      "name": "Generation status",
+      "kind": "chip",
+      "refersTo": "status-success",
+      "description": "Informational status labels; no click behavior. Source-only populated pattern.",
+      "html": "<span class=\"ds-status ds-success\">Succeeded</span> <span class=\"ds-status ds-pending\">Processing</span> <span class=\"ds-status ds-failed\">Failed</span>",
+      "css": ".ds-status{font-family:\"Manrope Variable\",sans-serif; display:inline-block;font-size:10px;border-radius:4px;line-height:1.5;padding:3px 7px;font-weight:650;} .ds-success{background:#dcecdf;color:#255233;} .ds-pending{background:#f3eacb;color:#66501c;} .ds-failed{background:#f5e2dd;color:#8c3726;}"
+    },
+    {
+      "name": "Result container",
+      "kind": "card",
+      "refersTo": "image-surface",
+      "description": "Unboxed result with square contained preview and cost rows. Source-only; no sample money or synthetic success supplied.",
+      "html": "<article class=\"ds-result\"><div class=\"ds-image\"><p class=\"ds-image-message\">Image preview expired</p></div><h3 class=\"ds-result-title\">Your prompt</h3><dl class=\"ds-cost\"><div><dt>Estimate</dt><dd>\u2014</dd></div><div><dt>Final charge</dt><dd>Pending</dd></div></dl></article>",
+      "css": ".ds-result{font-family:\"Manrope Variable\",sans-serif; color:var(--ink,#18302d);min-width:0;} .ds-image{aspect-ratio:1/1;background:#e1ebe5;border-radius:10px;overflow:hidden;display:grid;place-items:center;} .ds-image-message{text-align:center;padding:24px;color:#405c50;font-size:12px;} .ds-result-title{margin:11px 0 0;font-size:12px;line-height:1.7;overflow-wrap:anywhere;font-weight:650;} .ds-cost{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line,#d3dfd9);font-size:11px;line-height:1.8;font-variant-numeric:tabular-nums;} .ds-cost div{display:flex;gap:8px;justify-content:space-between;} .ds-cost dt{color:var(--muted,#52665f);} .ds-cost dd{margin:0;overflow-wrap:anywhere;}"
+    },
+    {
+      "name": "Estimate block",
+      "kind": "custom",
+      "refersTo": "estimate",
+      "description": "Inline estimate preserved beside the generation action.",
+      "html": "<section class=\"ds-quote\" aria-live=\"polite\"><div class=\"ds-quote-total\"><span>Estimated charge</span><strong>\u2014</strong></div><p>Includes a 25% markup. Final price uses actual token usage. Failed generations cost nothing.</p></section>",
+      "css": ".ds-quote{font-family:\"Manrope Variable\",sans-serif; color:var(--ink,#18302d);padding:21px 0;margin:24px 0 20px;border-top:1px solid var(--line,#d3dfd9);border-bottom:1px solid var(--line,#d3dfd9);} .ds-quote-total{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:12px;line-height:1.6;} .ds-quote-total strong{font-size:18px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;} .ds-quote p{font-size:11px;color:var(--muted,#52665f);line-height:1.7;margin:12px 0 0;}"
+    },
+    {
+      "name": "Empty-history frame",
+      "kind": "custom",
+      "description": "Simple frame motif and explanation from the visually reviewed empty workspace.",
+      "html": "<div class=\"ds-empty\"><div class=\"ds-empty-frame\" aria-hidden=\"true\"></div><h3>Your ideas belong here.</h3><p>Write a prompt to create your first image. You\u2019ll see its progress, estimate and final charge here.</p></div>",
+      "css": ".ds-empty{font-family:\"Manrope Variable\",sans-serif; color:var(--ink,#18302d);display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column;padding:35px;min-height:280px;} .ds-empty-frame{width:90px;height:72px;border:1px solid #8da99a;border-radius:9px;position:relative;background:#e2ede6;} .ds-empty-frame::after{content:\"\";position:absolute;inset:8px;border:1px solid #b4cbbc;border-radius:4px;} .ds-empty h3{font-size:18px;font-weight:650;line-height:1.6;letter-spacing:-.02em;margin:25px 0 0;} .ds-empty p{max-width:36ch;font-size:12px;color:var(--muted,#52665f);line-height:1.8;margin:12px 0 0;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Exhibition index",
+    "overview": "Exhibition index is the implemented metaphor: a dark green navigation edge, a cool pale working field, and images presented with captions and accounting details. Manrope, fine separators and standard controls keep the generation task direct. Depth comes from contrasting surfaces rather than simulated physical material.\n\nThis records the current code, not an approved brand identity. Grounded candidate 5, Exhibition index, was assigned by concept seed a9b2b624 and used as a reversible default after an unanswered optional preference. No user approval or standing visual preference is implied.",
+    "keyCharacteristics": [
+      "Dark green shell with a pale green working field.",
+      "Quiet Manrope hierarchy and tabular money.",
+      "Flat surfaces, fine rules and gently rounded controls.",
+      "Estimates beside the action; charges stay with their result."
+    ],
+    "rules": [
+      {
+        "name": "The Working Color Rule",
+        "body": "Use the green accent for actions and navigation; reserve amber and red status fills for meaningful state.",
+        "section": "colors"
+      },
+      {
+        "name": "The Accounting Type Rule",
+        "body": "Use tabular numerals for balance, estimate, charge and report values. Preserve the full monetary value supplied by the formatter.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Surface Rule",
+        "body": "Separate working areas with tonal surfaces, whitespace and fine rules. The implementation has no box shadows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the current dark rail and pale workspace relationship when extending this implementation.",
+      "Do keep labels visible and preserve semantic buttons, links, selects and textareas.",
+      "Do keep the estimate beside Generate image and preserve estimated and final costs under each result.",
+      "Do keep a visible keyboard focus ring and respect reduced motion.",
+      "Do verify populated history, asynchronous states, authentication and reports in the browser before treating their source patterns as visually reviewed."
+    ],
+    "donts": [
+      "Don't describe the assigned Exhibition index default as a user-approved preference.",
+      "Don't use status color as the only way to communicate a generation state.",
+      "Don't crop generated images to fill a square; preserve the implemented contain treatment.",
+      "Don't turn source-only dense caption sizing into a universal legibility standard.",
+      "Don't infer approval of uncaptured states from the reviewed empty workspace."
+    ]
+  }
+}

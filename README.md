@@ -72,6 +72,23 @@ The provider is simulated: images are captioned abstract placeholders, and no re
 
 ## Reading the implementation
 
+### Assessment instructions and implementation map
+
+Read the [official assessment instructions](https://pixelforge.promptedit.dev/assessment) for the exact, unedited brief and the [API reference](https://pixelforge.promptedit.dev/docs) for protocol details. This table is a paraphrased implementation checklist, not a replacement for their wording.
+
+| Requested capability | Implementation |
+| --- | --- |
+| Authenticated Laravel/Vue/Inertia image generation with settings and a quote | `AuthController`, `StudioController`, `Pricing`, `Pages/Studio.vue` |
+| Final token-based billing with 25% markup; failures free | `Money`, `GenerationFlow::apply` and billing tests |
+| History with changing status, estimates, actual charges and images | User-scoped paginated history and status polling in `Studio.vue` |
+| Signed webhooks that tolerate duplicate and reordered events | `WebhookController`, unique event IDs, transactional monotonic settlement |
+| Public deployment and sample generations | Forge deployment; verify live samples before submission |
+| Bonus operator totals matching provider usage | `ReportController` and `Pages/Report.vue` |
+| Bonus balances, simulated purchases and spending checks | Credit ledger, reservation checks and fake top-up endpoint |
+| Application deliverables | Public repository URL, live app URL and Pixelforge account email |
+
+Their stated emphasis is financial correctness and resilient provider integration. Their interview includes explaining and modifying the submitted code. AI assistance is permitted.
+
 Start with `routes/web.php`, then follow one generation through `StudioController`, `GenerationFlow`, `SubmitGeneration`, `Pixelforge`, and back through `WebhookController` to `GenerationFlow::apply`. The Vue page consumes a deliberately limited representation from `Generation::forClient`.
 
 ### Models and schema
