@@ -1,0 +1,26 @@
+PromptEdit assessment deployment
+
+Runtime: PHP 8.3+ (tested locally on 8.4), Node 22+, Composer 2.
+Web root: /public. Queue: database. Cache: database. Sessions: database.
+Use a separate Forge site and site-isolated Unix user. Do not reuse another app's database or credentials.
+
+1. Connect the public repository and deploy the main branch.
+2. Set APP_NAME=Stillframe, APP_ENV=production, APP_DEBUG=false, APP_URL=https://the-assessment-host.
+3. Generate a production APP_KEY using php artisan key:generate --show and store it only in the site's environment.
+4. Configure a dedicated MySQL/Postgres database, or a persistent SQLite path outside rotating releases.
+5. Set PIXELFORGE_API_KEY and PIXELFORGE_WEBHOOK_SECRET in Forge's environment editor.
+6. Set QUEUE_CONNECTION=database, CACHE_STORE=database, SESSION_DRIVER=database, SESSION_SECURE_COOKIE=true.
+7. Use deploy/forge.sh as the deployment script (adapt Forge's current release variables when using atomic deployments).
+8. Add a per-site supervised worker: php artisan queue:work database --sleep=2 --tries=8 --timeout=35 --max-time=3600.
+9. Add a per-site scheduled command every minute: php artisan schedule:run.
+10. Enable HTTPS and set Pixelforge's key webhook URL to https://the-assessment-host/webhooks/pixelforge.
+11. Send the provider's test event; expect HTTP 204.
+12. Create a reviewer account through the app, grant report access with php artisan studio:admin reviewer-email.
+13. Generate several real provider examples, including [succeed] [duplicate], [fail] and [slow].
+14. Verify the admin report reconciles against this production key's provider usage and leave the examples visible.
+
+Recovery: studio:reconcile queues checks for pending generations. Recovery stops after 20 checks per generation.
+To investigate a paused uncertain submission, verify provider state first. Never manually release its reservation until the provider confirms no billable generation exists.
+Never rotate the production API key during reconciliation: idempotency is scoped to the provider account, while usage and webhooks are key-specific.
+
+Security: no real payments; Buy credits only grants demo balance. API credentials never reach the browser. Public sign-up is rate limited; provider-wide quotas still apply.
