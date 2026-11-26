@@ -61,7 +61,13 @@ Tests cover the documented maximum-cost example, fractional-nanodollar markup, d
 
 See `deploy/forge-checklist.txt` and `deploy/forge.sh`. Use an isolated site and a dedicated database. The queue worker and the once-a-minute scheduler are required; an app that only serves HTTP will accept requests without processing them.
 
-Deployment is being configured on an isolated personal Forge site. Live provider samples and reconciliation must be verified before the assessment is submitted.
+Live app: https://stillframe-promptedit.on-forge.com
+
+Public source: https://github.com/ameenmathers/promptedit-pixelforge-assessment
+
+Deployed on 26 November 2026 to a dedicated Forge site, isolated Unix user and database. A supervised database queue worker and a per-site minute scheduler are installed. The signed provider ping returned HTTP 204. Three live provider samples were verified: a successful image with duplicate/reordered deliveries, a failed generation charged zero, and a slow successful generation. All completed events returned HTTP 204.
+
+Verification totals: provider cost `$0.409340000000`; user charges `$0.511675000000`; profit `$0.102335000000`; reconciliation difference `$0.000000000000`. These are point-in-time sample totals, not fixed values the report should always display. More generations will change them. Samples belong to the account that created them; new users see their own empty history.
 
 ## Provider contract
 
