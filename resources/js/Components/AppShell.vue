@@ -26,9 +26,21 @@ function buy() {
             ></Link>
             <nav aria-label="Main navigation">
                 <Link
+                    v-if="auth"
                     href="/studio"
                     :class="{ active: page.url.startsWith('/studio') }"
                     >Create images</Link
+                >
+                <Link
+                    v-if="auth"
+                    href="/history"
+                    :class="{ active: page.url.startsWith('/history') }"
+                    >History</Link
+                >
+                <Link
+                    href="/demo"
+                    :class="{ active: page.url.startsWith('/demo') }"
+                    >Assessment examples</Link
                 >
                 <Link
                     v-if="auth?.is_admin"
@@ -41,11 +53,16 @@ function buy() {
                 <p class="sidebar-note">
                     A little imagination.<br />Every cost accounted for.
                 </p>
-                <div class="identity">
-                    <span class="avatar">{{ auth?.name?.slice(0, 1) }}</span
-                    ><span>{{ auth?.name }}</span>
+                <div v-if="auth" class="identity">
+                    <span class="avatar">{{
+                        auth?.name?.slice(0, 1)
+                    }}</span><span>{{ auth?.name }}</span>
                 </div>
-                <button class="logout" @click="router.post('/logout')">
+                <button
+                    v-if="auth"
+                    class="logout"
+                    @click="router.post('/logout')"
+                >
                     Sign out
                 </button>
             </div>
@@ -56,7 +73,7 @@ function buy() {
                     <h1>{{ title }}</h1>
                     <p>{{ subtitle }}</p>
                 </div>
-                <div class="balance">
+                <div v-if="auth" class="balance">
                     <span>Available demo credits</span
                     ><strong>{{ usd(auth?.balance_usd || "0") }}</strong
                     ><button
@@ -67,6 +84,9 @@ function buy() {
                         {{ buying ? "Adding credits…" : "Buy credits" }}</button
                     ><small>+$5 demo balance · no payment</small>
                 </div>
+                <Link v-else href="/register" class="primary"
+                    >Create your own account</Link
+                >
             </header>
             <p v-if="page.props.notice" class="notice" role="status">
                 {{ page.props.notice }}

@@ -27,8 +27,15 @@ class Generation extends Model
 
     public function forClient(): array
     {
+        $labels = ['succeed' => 'Successful generation demo', 'slow' => 'Slow processing demo',
+            'duplicate' => 'Duplicate delivery demo', 'fail' => 'Failure refund demo',
+            'blocked' => 'Rejected prompt demo', 'overloaded' => 'Provider retry demo'];
+        preg_match_all('/\[(succeed|slow|duplicate|fail|blocked|overloaded)\]/i', $this->prompt, $matches);
+        $prompt = trim(preg_replace('/[ \t]{2,}/', ' ', preg_replace('/\[(succeed|slow|duplicate|fail|blocked|overloaded)\]/i', '', $this->prompt)));
+
         return [
-            'id' => $this->id, 'status' => $this->status, 'prompt' => $this->prompt,
+            'id' => $this->id, 'status' => $this->status, 'prompt' => $prompt,
+            'scenario_labels' => array_values(array_unique(array_map(fn ($key) => $labels[strtolower($key)], $matches[1]))),
             'size' => $this->size, 'quality' => $this->quality, 'reference_images' => $this->reference_images,
             'estimated_usd' => Money::usd($this->estimated_units),
             'actual_usd' => $this->charge_units === null ? null : Money::usd($this->charge_units),

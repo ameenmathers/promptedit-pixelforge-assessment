@@ -71,6 +71,12 @@ Verification totals: provider cost `$0.409340000000`; user charges `$0.511675000
 
 ## Provider contract
 
+Reviewers can inspect selected examples at `/demo` without credentials. Configure their UUIDs in `PIXELFORGE_DEMO_GENERATION_IDS`; its default is empty and never exposes all users' history. Only completed examples are eligible, and the public page omits account identities.
+
+History now lives at `/history`, with its own sidebar navigation, server-side status filtering, 10/25/50-row pagination and updates for visible pending rows on any page. The creation page retains only its latest result. Provider test markers are displayed as readable scenario labels; stored provider requests stay unchanged so idempotent retries and settlement comparisons remain valid. Original provider image captions are provider-owned content and may retain markers.
+
+The operator report includes per-day, per-user and per-user/day totals, plus exact reconciliation against each UTC day's provider cost. Equal period totals cannot conceal costs assigned to the wrong day.
+
 - https://pixelforge.promptedit.dev/assessment
 - https://pixelforge.promptedit.dev/docs
 
@@ -159,3 +165,22 @@ Before a commercial launch, add monitoring, backups, email verification, bot/abu
 ### Interview preparation
 
 Be ready to explain why money uses integers, why reservation is different from final charge, why a local record exists before the provider call, why event receipt and settlement share a transaction, and why duplicate delivery can never settle twice. Useful live exercises are adding a status enum, adding a `User::generations()` relationship, introducing a second provider adapter, or exposing an operator recovery action without bypassing the ledger.
+
+## Verification matrix
+
+| Requirement or failure mode | Automated evidence |
+| --- | --- |
+| Prompt/settings, Unicode estimates and reference URL validation | `ProductWorkflowTest::test_invalid_reference_urls_cannot_queue_work_and_unicode_estimates_use_characters` |
+| Exact token money, fractional nanodollars and 25% markup | `GenerationBillingTest` maximum-cost and fractional-nanodollar cases |
+| Generation's immutable rate snapshot | `ProductWorkflowTest::test_final_bill_uses_the_creation_rate_snapshot_not_current_pricing` |
+| Duplicate browser requests, changed parameters, duplicated/reordered webhooks and webhook-before-response | `GenerationBillingTest` request and webhook cases |
+| Verified signatures and stale-event rejection | `GenerationBillingTest::test_webhooks_reject_bad_and_stale_signatures` |
+| Failure refunds and missed-webhook recovery | `GenerationBillingTest` failure and polling cases |
+| 429 Retry-After, uncertain connection results and daily-quota rejection | `ProductWorkflowTest` provider error cases |
+| User-owned history, pagination, filters and old-page status updates | `ProductWorkflowTest` history/status cases |
+| Readable scenario labels without changing provider data; safe reuse | `ProductWorkflowTest` marker/reuse cases |
+| Bonus balances, free purchases, no overspend and duplicate top-up protection | Both feature test classes' balance and registration cases |
+| Bonus admin access, UTC daily/user accounting, exact provider reconciliation and outage handling | `ProductWorkflowTest` report cases |
+| Public tour cannot expose unselected or pending records | `ProductWorkflowTest::test_public_tour_only_exposes_explicitly_selected_completed_examples` |
+
+The suite currently has 30 passing tests and 251 assertions. Laravel's test database is isolated; provider HTTP and queue dispatch are faked, with stray HTTP prohibited. Local browser pagination checks use synthetic local-only fixtures. Production verification uses actual simulated-provider generations, not those fixtures. CI runs the tests, Pint and a Vite production build on each push.

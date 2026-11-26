@@ -15,9 +15,10 @@ Use a separate Forge site and site-isolated Unix user. Do not reuse another app'
 9. Add a per-site scheduled command every minute: php artisan schedule:run.
 10. Enable HTTPS and set Pixelforge's key webhook URL to https://the-assessment-host/webhooks/pixelforge.
 11. Send the provider's test event; expect HTTP 204.
-12. Create a reviewer account through the app, grant report access with php artisan studio:admin reviewer-email.
+12. The account owner can grant private report access with php artisan studio:admin owner-email. Reviewers can register their own ordinary account; do not share the owner's password.
 13. Generate several real provider examples, including [succeed] [duplicate], [fail] and [slow].
 14. Verify the admin report reconciles against this production key's provider usage and leave the examples visible.
+15. Set PIXELFORGE_DEMO_GENERATION_IDS to an explicit comma-separated list of settled, synthetic example UUIDs. Verify /demo as a signed-out visitor; it must not expose unselected rows or account identities.
 
 Recovery: studio:reconcile queues checks for pending generations. Recovery stops after 20 checks per generation.
 To investigate a paused uncertain submission, verify provider state first. Never manually release its reservation until the provider confirms no billable generation exists.

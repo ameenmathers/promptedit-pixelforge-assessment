@@ -26,9 +26,23 @@ class StudioController extends Controller
         } catch (ProviderException) {
             $pricingError = 'Pricing is temporarily unavailable. Refresh before starting a generation.';
         }
-        $history = Generation::where('user_id', $request->user()->id)->latest()->paginate(12)->through(fn ($g) => $g->forClient());
+        $history = Generation::where('user_id', $request->user()->id)->latest()->limit(1)->get()->map->forClient();
+        $reuse = $request->filled('reuse') ? Generation::where('user_id', $request->user()->id)->findOrFail($request->query('reuse'))->forClient() : null;
 
-        return Inertia::render('Studio', ['history' => $history, 'pricing' => $pricing, 'pricingError' => $pricingError, 'providerReady' => (bool) config('pixelforge.key')]);
+        return Inertia::render('Studio', ['latest' => $history, 'reuse' => $reuse, 'pricing' => $pricing, 'pricingError' => $pricingError, 'providerReady' => (bool) config('pixelforge.key')]);
+    }
+
+    public function history(Request $request)
+    {
+        $filters = $request->validate(['status' => ['sometimes', Rule::in(['all', 'submitting', 'queued', 'processing', 'succeeded', 'failed'])],
+            'per_page' => ['sometimes', 'integer', Rule::in([10, 25, 50])], 'page' => 'sometimes|integer|min:1']);
+        $status = $filters['status'] ?? 'all';
+        $perPage = (int) ($filters['per_page'] ?? 10);
+        $history = Generation::where('user_id', $request->user()->id)
+            ->when($status !== 'all', fn ($query) => $query->where('status', $status))
+            ->latest()->orderByDesc('id')->paginate($perPage)->withQueryString()->through(fn ($g) => $g->forClient());
+
+        return Inertia::render('History', ['history' => $history, 'filters' => ['status' => $status, 'per_page' => $perPage]]);
     }
 
     private function input(Request $request, bool $withKey = false): array
@@ -71,7 +85,10 @@ class StudioController extends Controller
                 ->where('updated_at', '<', now()->subSeconds(10))->limit(3)->get()->each(fn ($g) => ReconcileGeneration::dispatch($g->id));
         }
 
-        return response()->json(['items' => Generation::where('user_id', $userId)->latest()->limit(12)->get()->map->forClient(), 'balance_usd' => Money::usd($request->user()->fresh()->balance_units)]);
+        $data = $request->validate(['ids' => 'sometimes|array|max:50', 'ids.*' => 'required|uuid']);
+        $items = Generation::where('user_id', $userId)->when(isset($data['ids']), fn ($query) => $query->whereIn('id', $data['ids']))->latest()->limit(50)->get()->map->forClient();
+
+        return response()->json(['items' => $items, 'balance_usd' => Money::usd($request->user()->fresh()->balance_units)]);
     }
 
     public function topup(Request $request, GenerationFlow $flow)

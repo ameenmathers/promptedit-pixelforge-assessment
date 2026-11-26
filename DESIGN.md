@@ -142,7 +142,7 @@ Exhibition index is the implemented metaphor: a dark green navigation edge, a co
 
 This records the current code, not an approved brand identity. Grounded candidate 5, Exhibition index, was assigned by concept seed a9b2b624 and used as a reversible default after an unanswered optional preference. No user approval or standing visual preference is implied.
 
-Evidence: extracted from `resources/css/app.css`, `resources/js/app.js`, `Components/AppShell.vue`, and the Studio, Auth and Report Vue pages. `.impeccable/review/finish-review.md` clears only the scored documentation provenance fix. Its valid desktop/mobile empty-workspace captures remain the visual evidence; populated history, asynchronous transitions, authentication and spend reports were source-reviewed only. No chosen-world quality board, hero or approved raster comp was supplied. This documentation adds no visual approval.
+Evidence: extracted from `resources/css/app.css`, `resources/js/app.js`, `Components/AppShell.vue`, and the Studio, Auth and Report Vue pages, with the History extension checked against `Pages/History.vue`, `Components/HistoryTable.vue`, `Components/GenerationPreview.vue`, `Pages/Demo.vue` and `useGenerations.js`. `.impeccable/review/finish-review.md` clears only the earlier scored documentation provenance fix. The History extension adds `.impeccable/review/history-desktop-final.jpg` (1440 × 1581) and `history-mobile-final.jpg` (390 × 1823): synthetic records totaling 13 rows, with two loaded provider sample thumbnails. `.impeccable/review/history-finish-review.md` clears the scored image-containment fix only; the captures show complete portrait and landscape compositions. They do not establish new provider generations or billing activity, or blanket finish approval for History, Studio, Demo or Report. Asynchronous transitions, authentication and the revised Studio, Demo and Report remain outside rendered-finish clearance. No chosen-world quality board, hero or approved raster comp was supplied. This documentation adds no visual approval.
 
 **Key Characteristics:**
 
@@ -185,18 +185,18 @@ The operational hierarchy is a quiet grotesk with tight headings and modest labe
 - **Title:** section headings, including composer, history and report groups.
 - **Body:** default application text.
 - **Label / control / action:** compact, visible field labels and native controls, with medium weight on actions.
-- **Support:** muted supporting text. The current implementation also contains smaller financial captions and status text (10–11px); populated layouts were not visually captured, so these sizes are an implementation observation, not a recommended minimum for new screens.
+- **Support:** muted supporting text. The current implementation also contains smaller financial captions and status text (10–11px). The History captures show its compact labels and notes, but the review cleared only image containment; these sizes remain implementation observations, not a recommended minimum for new screens.
 - Authentication has a source-only introduction heading (54px, weight 550, line-height 1.15) that reduces at the tablet breakpoint and disappears with its supporting introduction on mobile. It is specific to that surface.
 
 **The Accounting Type Rule.** Use tabular numerals for balance, estimate, charge and report values. Preserve the full monetary value supplied by the formatter.
 
 ## Layout
 
-The desktop shell uses a sticky full-height rail (208px) and a flexible main area with maximum width (1580px). Main padding is (36px 42px 20px). A header divider separates title and demo balance from the work area. The workspace has a composer track (`minmax(280px, 340px)`) beside flexible history, separated by a rule and a gap (36px). These measurements describe this surface, not a mandatory layout for every future screen.
+The desktop shell uses a sticky full-height rail (208px) and a flexible main area with maximum width (1580px). Main padding is (36px 42px 20px). A header divider separates title and demo balance from the work area. The Studio workspace has a composer track (`minmax(280px, 340px)`) beside the latest result, separated by a rule and a gap (36px). The latest preview is source-defined at maximum width (620px), with a (4:3) image field. These measurements describe this surface, not a mandatory layout for every future screen; the revised Studio has not received rendered-finish clearance.
 
-History uses two image columns by default, one at widths up to (1150px), three from (1550px), and two again inside the stacked layout up to (650px). This nonmonotonic source behavior has not been visually reviewed with populated results. Do not interpret it as an independently validated density target.
+History is a separate navigation destination with a full-width paginated table, rather than the Studio result grid. Its toolbar places the total beside visible Status and Rows per page controls. The table preserves column width inside a horizontal scroll wrapper (minimum width 1060px, reduced to 1000px on mobile). At widths up to (650px), the toolbar and pagination stack, while the two filter fields share the available width. The mobile capture shows the table within its scroll region rather than compressed into the viewport. Legacy result-grid breakpoints remain in the stylesheet; they are not the History table's density rules.
 
-At (1150px), main padding and workspace gap tighten. At (850px), the rail becomes a horizontal header and account detail is hidden. At (650px), navigation wraps into its own row, page header and balance stack, the composer/history become one column, and the dividing rule moves beneath the composer. Mobile main side padding is (18px). The reviewed empty workspace fits the mobile viewport; that evidence does not cover populated result captions.
+At (1150px), main padding and workspace gap tighten. At (850px), the rail becomes a horizontal header and account detail is hidden. At (650px), navigation wraps into its own row, page header and balance stack, the composer/latest result become one column, and the dividing rule moves beneath the composer. Mobile main side padding is (18px). The reviewed empty workspace fits the mobile viewport; that evidence does not cover revised Studio result captions.
 
 Source-only report tables scroll within a wrapper rather than compressing monetary columns. Mobile report actions span the width and reconciliation totals stack. Authentication switches from two columns to a compact brand header and centered form.
 
@@ -210,7 +210,7 @@ Motion is limited to background state transitions (0.16s) and a circular in-prog
 
 ## Shapes
 
-Controls have gently rounded corners; buttons are slightly rounder, image surfaces rounder again, and status tags tighter. The frontmatter records those roles. Result articles remain unboxed: a square image field, caption and cost rows rather than a padded enclosing card. Images use `object-fit: contain` and clipped rounded image surfaces. Circular brand dot, avatar and progress marker are local silhouettes, not a universal control shape.
+Controls have gently rounded corners; buttons are slightly rounder, image surfaces rounder again, and status tags tighter. The frontmatter records those roles. Result articles remain unboxed: an image field, caption and cost rows rather than a padded enclosing card. Images use `object-fit: contain` and clipped rounded image surfaces. History thumbnails also preserve the whole composition within a fixed square field (64px), using the existing control corner treatment (7px). Circular brand dot, avatar and progress marker are local silhouettes, not a universal control shape.
 
 Fine one-pixel borders define fields, section boundaries and table rows. Focus uses an outside outline (3px) with offset (3px), rather than a shadow.
 
@@ -226,7 +226,15 @@ White fields use a fine green outline, control corners and internal padding from
 
 ### Navigation
 
-Rail links use muted light green text, a softly rounded hit area and a green fill for both active and hover states. At the compact header breakpoint they become a horizontal row; at the mobile breakpoint they wrap below the wordmark. Create images is the workspace destination; Spend report is conditional on admin status. Preserve visible link names.
+Rail links use muted light green text, a softly rounded hit area and a green fill for both active and hover states. At the compact header breakpoint they become a horizontal row; at the mobile breakpoint they wrap below the wordmark. Signed-in users have Create images and History destinations. Assessment examples links to the public read-only view; Spend report is conditional on admin status. The History desktop/mobile captures show its filled active link within this incumbent shell. Preserve visible link names.
+
+### History table
+
+Fine rules and a lightly tinted header organize image and prompt, created time, status, settings, estimate, final charge and details. Text columns align left; monetary columns align right and preserve complete tabular values without wrapping. Prompt text may wrap, with a contained thumbnail beside it. Unavailable images retain a Failed, Expired or Pending placeholder, keeping the accounting row available.
+
+Friendly scenario labels sit beneath the prompt as small outlined, muted tags; they describe assessment cases rather than replace the semantic status badge. Reuse prompt and native Token usage disclosure sit in the details column. The same table is source-defined for Assessment examples without reuse actions; that page remains outside rendered-finish clearance.
+
+The scroll wrapper is keyboard focusable and names horizontal scrolling in its accessible label. A range summary sits below the table beside Previous, Page N of N and Next navigation. Unavailable directions render as disabled text, while the current page is identified semantically. Rows per page offers 10, 25 and 50. Preserve this pagination and scrolling model when extending History; the captures establish its rendered arrangement, while the review verdict remains limited to the containment fix.
 
 ### Status tags
 
@@ -234,7 +242,7 @@ Source-defined badges combine text with green for success, amber for in-progress
 
 ### Image results
 
-Source-defined result articles keep the square preview, status/date row, prompt, parameters, estimate and charge together. Images are contained rather than cropped. Prompts are limited to three lines in the result caption; the underlying prompt remains the image alternative text. Usage disclosure and reuse/open actions follow the financial detail. Full-cost strings may wrap. Populated results require visual verification before extending the current small-caption treatment.
+Source-defined latest-result articles keep the preview, status, prompt, parameters, estimate and charge together. Images are contained rather than cropped. Prompts are limited to three lines in the result caption; the underlying prompt remains the image alternative text. Reuse/open actions follow the financial detail. Full-cost strings may wrap. The revised Studio result requires visual verification before extending its current small-caption treatment; History uses the distinct table pattern above.
 
 ### Estimate
 

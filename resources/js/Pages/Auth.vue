@@ -153,6 +153,11 @@ const submit = () =>
                         }}</Link
                     >
                 </p>
+                <p class="auth-switch">
+                    <Link href="/demo"
+                        >Explore assessment examples without signing in</Link
+                    >
+                </p>
             </div>
         </main>
     </div>

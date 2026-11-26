@@ -25,6 +25,9 @@ class ReportController extends Controller
         $byDay = $rows->groupBy(fn ($g) => $g->provider_completed_at->utc()->toDateString())->map(fn ($group, $date) => ['date' => $date, ...$sum($group)])->sortKeys()->values();
         $users = User::whereIn('id', $rows->pluck('user_id'))->get()->keyBy('id');
         $byUser = $rows->groupBy('user_id')->map(fn ($group, $id) => ['name' => $users[$id]->name, ...$sum($group)])->values();
+        $byUserDay = $rows->groupBy(fn ($g) => $g->provider_completed_at->utc()->toDateString().'|'.$g->user_id)
+            ->map(fn ($group) => ['date' => $group->first()->provider_completed_at->utc()->toDateString(),
+                'name' => $users[$group->first()->user_id]->name, ...$sum($group)])->sortBy('date')->values();
         $remote = null;
         $remoteError = null;
         try {
@@ -33,7 +36,13 @@ class ReportController extends Controller
             $remoteError = 'Provider usage could not be fetched. Local totals are shown; reconciliation is unavailable.';
         }
         $localCost = (int) $rows->sum('provider_cost_units');
+        $localDays = $byDay->keyBy('date');
+        $dailyComparison = collect($remote['data'] ?? [])->map(fn ($day) => ['date' => $day['date'],
+            'local_usd' => $localDays->get($day['date'])['provider_usd'] ?? Money::usd(0), 'provider_usd' => $day['cost_usd'],
+            'difference_usd' => Money::usd(Money::units($localDays->get($day['date'])['provider_usd'] ?? '0') - Money::units($day['cost_usd']))])->values();
 
-        return Inertia::render('Report', ['start' => $start, 'end' => $end, 'days' => $byDay, 'users' => $byUser, 'providerUsage' => $remote, 'providerError' => $remoteError, 'difference_usd' => $remote ? Money::usd($localCost - Money::units($remote['total']['cost_usd'])) : null]);
+        return Inertia::render('Report', ['start' => $start, 'end' => $end, 'days' => $byDay, 'users' => $byUser, 'userDays' => $byUserDay,
+            'dailyComparison' => $dailyComparison, 'dailyMatch' => $remote !== null && $dailyComparison->every(fn ($day) => $day['difference_usd'] === Money::usd(0)),
+            'providerUsage' => $remote, 'providerError' => $remoteError, 'difference_usd' => $remote ? Money::usd($localCost - Money::units($remote['total']['cost_usd'])) : null]);
     }
 }
